@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Data Agent Pro | AI-Powered Web Scraping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .result-container {
+            margin-top: 30px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .result-content {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(67, 97, 238, 0.2);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .examples {
+            margin-top: 20px;
+        }
+
+        .example-item {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .example-item:hover {
+            background: #e2e8f0;
+        }
+
+        .example-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .example-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateX(200%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .json-viewer {
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+
+        .summary-section {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .keywords-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .keyword {
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-spider"></i>
+            </div>
+            <h1>Web Data Agent Pro</h1>
+            <p class="subtitle">AI-powered web scraping with intelligent summarization and keyword extraction</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h2 class="card-title">Data Extraction</h2>
+                </div>
+                
+                <form id="dataForm">
+                    <div class="form-group">
+                        <label for="url">Website URL</label>
+                        <input type="url" id="url" placeholder="https://example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dataType">Data Type</label>
+                        <select id="dataType">
+                            <option value="default">Auto-detect</option>
+                            <option value="articles">Articles/Blog Posts</option>
+                            <option value="prices">Prices/Products</option>
+                            <option value="reviews">Reviews/Testimonials</option>
+                            <option value="table">Tables/Data</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="format">Output Format</label>
+                        <select id="format">
+                            <option value="json">JSON</option>
+                            <option value="csv">CSV</option>
+                            <option value="text">Plain Text</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="instructions">Custom Instructions (Optional)</label>
+                        <textarea id="instructions" placeholder="e.g., Extract only the main headlines and their publication dates"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitBtn">
+                        <i class="fas fa-bolt"></i> Extract & Analyze Data
+                    </button>
+                </form>
+                
+                <div class="examples">
+                    <h3>Try These Examples</h3>
+                    <div class="example-item" onclick="loadExample(1)">
+                        <div class="example-title">Latest Tech News</div>
+                        <div class="example-description">Get recent articles from a technology blog</div>
+                    </div>
+                    <div class="example-item" onclick="loadExample(2)">
+                        <div class="example-title">Product Prices</div>
+                        <div class="example-description">Extract product prices from an e-commerce site</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h2 class="card-title">Results</h2>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="results">Results</div>
+                    <div class="tab" data-tab="summary">Summary</div>
+                    <div class="tab" data-tab="keywords">Keywords</div>
+                </div>
+                
+                <div id="resultContainer">
+                    <div class="result-content">
+                        <p>Your extracted data will appear here. Enter a URL and click "Extract & Analyze Data" to begin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="feature-title">AI-Powered Analysis</h3>
+                <p>Intelligent summarization and keyword extraction using advanced language models</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 class="feature-title">Universal Scraping</h3>
+                <p>Works with any website, handling both static and dynamic content</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">Lightning Fast</h3>
+                <p>Optimized scraping engine with intelligent caching and parallel processing</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Web Data Agent Pro &copy; 2025 | AI-Powered Web Scraping Platform</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        // Form submission handler
+        document.getElementById('dataForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const url = document.getElementById('url').value;
+            const dataType = document.getElementById('dataType').value;
+            const format = document.getElementById('format').value;
+            const instructions = document.getElementById('instructions').value;
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            // Show loading in results
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Extracting and analyzing data with AI...</p>
+                </div>
+            `;
+            
+            try {
+                // Make API request
+                const response = await fetch('http://localhost:5000/api/data-agent/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        url: url,
+                        dataType: dataType,
+                        format: format,
+                        instructions: instructions
+                    })
+                });
+                
+                const result = await response.json();
+                
+                // Display result
+                if (result.success) {
+                    displayResults(result.data);
+                    showNotification('Data extracted and analyzed successfully!', 'success');
+                } else {
+                    resultContainer.innerHTML = `
+                        <div style="color: #f72585; padding: 20px;">
+                            <strong>Error:</strong> ${result.error || 'Failed to extract data'}
+                            <p>${result.message || ''}</p>
+                        </div>
+                    `;
+                    showNotification('Failed to extract data', 'error');
+                }
+            } catch (error) {
+                resultContainer.innerHTML = `
+                    <div style="color: #f72585; padding: 20px;">
+                        <strong>Error:</strong> Failed to connect to the server
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                showNotification('Connection error', 'error');
+            } finally {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+        
+        // Display results in different tabs
+        function displayResults(data) {
+            const resultContainer = document.getElementById('resultContainer');
+            
+            // Create tabs content
+            const resultsTab = `
+                <div class="tab-content active" id="results-tab">
+                    <div class="result-content">
+                        <pre class="json-viewer">${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                </div>
+            `;
+            
+            const summaryTab = `
+                <div class="tab-content" id="summary-tab">
+                    <div class="result-content">
+                        ${data.summary ? `
+                            <div class="summary-section">
+                                <h3>AI-Generated Summary</h3>
+                                <p>${data.summary}</p>
+                            </div>
+                        ` : '<p>No summary available</p>'}
+                        
+                        <h3>Extracted Data</h3>
+                        <pre class="json-viewer">${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                </div>
+            `;
+            
+            const keywordsTab = `
+                <div class="tab-content" id="keywords-tab">
+                    <div class="result-content">
+                        ${data.keywords && data.keywords.length > 0 ? `
+                            <h3>AI-Extracted Keywords</h3>
+                            <div class="keywords-section">
+                                ${data.keywords.map(keyword => 
+                                    `<span class="keyword">${keyword}</span>`
+                                ).join('')}
+                            </div>
+                        ` : '<p>No keywords extracted</p>'}
+                        
+                        <h3>Full Data</h3>
+                        <pre class="json-viewer">${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                </div>
+            `;
+            
+            resultContainer.innerHTML = resultsTab + summaryTab + keywordsTab;
+            
+            // Add tab switching functionality
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs and content
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabName = this.getAttribute('data-tab');
+                    document.getElementById(`${tabName}-tab`).classList.add('active');
+                });
+            });
+        }
+        
+        // Tab switching functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabName = this.getAttribute('data-tab');
+                if (document.getElementById(`${tabName}-tab`)) {
+                    document.getElementById(`${tabName}-tab`).classList.add('active');
+                }
+            });
+        });
+        
+        // Load example into form
+        function loadExample(exampleId) {
+            const examples = {
+                1: {
+                    url: "https://techcrunch.com",
+                    dataType: "articles"
+                },
+                2: {
+                    url: "https://example-shop.com",
+                    dataType: "prices",
+                    format: "csv"
+                }
+            };
+            
+            const example = examples[exampleId];
+            if (example) {
+                document.getElementById('url').value = example.url;
+                document.getElementById('dataType').value = example.dataType || 'default';
+                document.getElementById('format').value = example.format || 'json';
+                document.getElementById('instructions').value = '';
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Initialize tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set first tab as active
+            document.querySelector('.tab').classList.add('active');
+        });
+    </script>
+</body>
+</html>
